@@ -3,64 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Clio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.16/purify.min.js"></script>
-    <title>Clio</title>
     <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --soft: #f0f1f3;
+        --border: #dcdfe4;
+        --text: #1b1e23;
+        --muted: #626873;
+        --accent: #1f4e8c;
+        --accent-soft: #e4ecf7;
+        --on-accent: #ffffff;
+        --error: #b3261e;
+        --shadow: 0 2px 12px rgba(20, 30, 50, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16181c;
+          --surface: #202328;
+          --soft: #2a2e35;
+          --border: #3a3f48;
+          --text: #e8eaed;
+          --muted: #a0a6b1;
+          --accent: #8fb8ec;
+          --accent-soft: #25364d;
+          --on-accent: #12233a;
+          --error: #f2a39c;
+          --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        }
+      }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #f5f5f0;
-        color: #1a1a1a;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        background: var(--bg);
+        color: var(--text);
         min-height: 100vh;
         /* dvh follows the phone browser's collapsing address bar, vh above is the fallback */
         min-height: 100dvh;
         display: flex;
         flex-direction: column;
+      }
+
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- top bar ---------- */
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        height: 52px;
+        padding: 0 16px;
+        display: flex;
         align-items: center;
-        padding: 40px 20px 0;
+        justify-content: space-between;
+        background: var(--bg);
       }
 
-      header {
-        text-align: center;
-        margin-bottom: 32px;
+      .topbar h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
       }
 
-      header h1 {
-        font-size: 2.5rem;
-        font-weight: 700;
-        letter-spacing: -0.5px;
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: var(--muted);
+        border: none;
+        border-radius: 10px;
       }
 
-      header p {
-        color: #666;
-        margin-top: 8px;
-        font-style: italic;
+      .icon-btn:hover {
+        background: var(--soft);
+        color: var(--text);
+      }
+
+      /* ---------- reading column ---------- */
+
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 792px; /* 760px of content + 16px gutters */
+        margin: 0 auto;
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
       }
 
       /* start screen -> only shown while the chat is empty */
       .welcome {
-        width: 100%;
-        max-width: 720px;
-        margin-bottom: 24px;
+        margin: auto 0;
+        text-align: center;
       }
 
-      .welcome[hidden],
-      .new-btn[hidden] {
-        display: none;
+      .welcome h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-wrap: balance;
       }
 
       .welcome p {
-        text-align: center;
+        margin: 12px 0 28px;
+        color: var(--muted);
         text-wrap: balance;
-        line-height: 1.5;
-        color: #666;
-        margin-bottom: 24px;
       }
 
       .examples {
@@ -70,276 +156,440 @@
       }
 
       .example-card {
-        padding: 16px;
-        background: white;
-        color: inherit;
-        border: 1px solid #ddd;
-        border-radius: 12px;
-        font: inherit;
+        display: flex;
+        align-items: flex-start;
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
         font-size: 0.95rem;
         line-height: 1.5;
         text-align: left;
-        cursor: pointer;
-        transition: border-color 0.2s;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
       }
 
-      .example-card:hover,
-      .example-card:focus-visible {
-        border-color: #888;
+      .example-card:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
       }
 
-      .chat-container {
-        width: 100%;
-        max-width: 720px;
+      /* ---------- messages ---------- */
+
+      .chat {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 28px;
       }
 
-      .message {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .message-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: #888;
-      }
-
-      .message-bubble {
-        padding: 16px 20px;
-        border-radius: 12px;
-        line-height: 1.7;
-        overflow-wrap: break-word;
-      }
-
-      .user-message .message-label {
-        text-align: right;
-      }
-
-      .user-message .message-bubble {
-        background: #1a1a1a;
-        color: white;
+      .user-message {
         align-self: flex-end;
-        max-width: 85%;
-      }
-
-      .clio-message .message-bubble {
-        background: white;
-        border: 1px solid #ddd;
-        align-self: flex-start;
-        /* wide tables and code scroll inside the bubble instead of widening the page */
-        max-width: 100%;
-        overflow-x: auto;
-      }
-
-      .clio-message .message-bubble h1,
-      .clio-message .message-bubble h2,
-      .clio-message .message-bubble h3 {
-        margin-top: 16px;
-        margin-bottom: 8px;
-        font-weight: 600;
-      }
-
-      .clio-message .message-bubble h1 {
-        font-size: 1.4rem;
-      }
-      .clio-message .message-bubble h2 {
-        font-size: 1.2rem;
-      }
-      .clio-message .message-bubble h3 {
-        font-size: 1rem;
-      }
-
-      .clio-message .message-bubble p {
-        margin-bottom: 12px;
-      }
-
-      .clio-message .message-bubble ul,
-      .clio-message .message-bubble ol {
-        margin-left: 20px;
-        margin-bottom: 12px;
-      }
-
-      .clio-message .message-bubble li {
-        margin-bottom: 4px;
-      }
-
-      .clio-message .message-bubble strong {
-        font-weight: 600;
-      }
-
-      .sources {
-        margin-top: 8px;
-        font-size: 0.8rem;
-        color: #888;
-      }
-
-      .sources span {
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      .sources ol {
-        list-style: none;
-        counter-reset: source;
-        margin-top: 4px;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      .sources li {
-        font-family: monospace;
-        font-size: 0.78rem;
-        counter-increment: source;
+        max-width: 80%;
+        padding: 10px 16px;
+        background: var(--soft);
+        border-radius: 20px;
+        white-space: pre-wrap;
         overflow-wrap: anywhere;
       }
 
-      /* number sources as [1], [2], ... to match the inline citations in the answer */
-      .sources li::before {
-        content: "[" counter(source) "] ";
-      }
-
-      /* sticky, not fixed -> it keeps its own space in the page, so the last answer never ends up behind it */
-      .input-container {
-        position: sticky;
-        bottom: 0;
-        margin-top: auto;
-        padding: 12px 0 16px;
-        background: #f5f5f0;
-        width: 100%;
-        max-width: 720px;
+      .clio-message {
         display: flex;
-        flex-direction: column;
-        gap: 8px;
+        gap: 14px;
       }
 
-      .input-row {
-        display: flex;
-        gap: 12px;
+      .avatar {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: var(--on-accent);
+        border-radius: 50%;
       }
 
-      input {
+      .clio-body {
         flex: 1;
         min-width: 0;
-        padding: 14px 18px;
-        font-size: 1rem;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        outline: none;
-        background: white;
-        transition: border-color 0.2s;
+        overflow-wrap: break-word;
       }
 
-      input:focus {
-        border-color: #888;
+      .answer > :first-child {
+        margin-top: 0;
       }
 
-      .ask-btn {
-        padding: 14px 24px;
-        background: #1a1a1a;
-        color: white;
+      .answer > :last-child {
+        margin-bottom: 0;
+      }
+
+      .answer h1,
+      .answer h2,
+      .answer h3,
+      .answer h4 {
+        margin: 24px 0 8px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .answer h1 {
+        font-size: 1.35rem;
+      }
+      .answer h2 {
+        font-size: 1.2rem;
+      }
+      .answer h3,
+      .answer h4 {
+        font-size: 1.05rem;
+      }
+
+      .answer p,
+      .answer ul,
+      .answer ol,
+      .answer blockquote,
+      .answer pre,
+      .answer table {
+        margin-bottom: 14px;
+      }
+
+      .answer ul,
+      .answer ol {
+        padding-left: 24px;
+      }
+
+      .answer li {
+        margin-bottom: 6px;
+      }
+
+      .answer li > ul,
+      .answer li > ol {
+        margin: 6px 0 0;
+      }
+
+      .answer strong {
+        font-weight: 600;
+      }
+
+      .answer a {
+        color: var(--accent);
+      }
+
+      .answer blockquote {
+        padding-left: 14px;
+        border-left: 3px solid var(--border);
+        color: var(--muted);
+      }
+
+      .answer hr {
+        margin: 20px 0;
         border: none;
-        border-radius: 8px;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: background 0.2s;
+        border-top: 1px solid var(--border);
+      }
+
+      .answer code {
+        padding: 2px 5px;
+        background: var(--soft);
+        border-radius: 5px;
+        font-size: 0.875em;
+      }
+
+      /* wide code and tables scroll on their own instead of widening the page */
+      .answer pre {
+        padding: 14px;
+        background: var(--soft);
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      .answer pre code {
+        padding: 0;
+        background: none;
+      }
+
+      .answer table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      .answer th,
+      .answer td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      /* number badges -> shared by [3] citations in the text and the source chips */
+      .cite,
+      .source-number {
+        display: inline-block;
+        min-width: 18px;
+        padding: 0 5px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 18px;
+        text-align: center;
+      }
+
+      .cite {
+        margin-left: 2px;
+        vertical-align: 4px;
+        /* a raised badge would otherwise push its line further from the one above */
+        margin-top: -4px;
+      }
+
+      .sources {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+      }
+
+      .sources li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        max-width: min(240px, 100%);
+        padding: 4px 12px 4px 5px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .source-number {
+        flex: none;
+      }
+
+      .source-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
       }
 
-      .ask-btn:hover {
-        background: #333;
-      }
-      .ask-btn:disabled {
-        background: #999;
-        cursor: not-allowed;
-      }
-
-      .new-btn {
-        align-self: center;
-        padding: 8px 16px;
-        background: transparent;
-        color: #888;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-size: 0.85rem;
-        cursor: pointer;
+      .typing {
+        height: 28px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
       }
 
-      .new-btn:hover {
-        background: #eee;
+      .typing span {
+        width: 7px;
+        height: 7px;
+        background: var(--muted);
+        border-radius: 50%;
+        animation: typing 1.2s infinite ease-in-out;
       }
 
-      .loading {
-        text-align: center;
-        color: #888;
-        font-size: 0.9rem;
-        padding: 8px;
-        display: none;
+      .typing span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes typing {
+        0%,
+        60%,
+        100% {
+          opacity: 0.35;
+          transform: none;
+        }
+        30% {
+          opacity: 1;
+          transform: translateY(-4px);
+        }
       }
 
       .error-note {
-        margin-top: 8px;
-        font-size: 0.85rem;
-        color: #b3261e;
+        color: var(--error);
+        font-size: 0.9rem;
+      }
+
+      .answer:not(:empty) + .error-note {
+        margin-top: 12px;
+      }
+
+      /* ---------- composer ---------- */
+
+      /* sticky, not fixed -> it keeps its own space in the page, so the last answer never ends up behind it */
+      .composer {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        padding: 0 16px 16px;
+        background: var(--bg);
+      }
+
+      /* fades the chat out as it scrolls under the composer */
+      .composer::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 24px;
+        background: linear-gradient(to top, var(--bg), transparent);
+        pointer-events: none;
+      }
+
+      .composer-box {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 8px 8px 8px 20px;
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        transition: border-color 0.15s;
+      }
+
+      .composer-box:focus-within {
+        border-color: var(--accent);
+      }
+
+      .composer textarea {
+        flex: 1;
+        min-width: 0;
+        max-height: 200px;
+        padding: 8px 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        resize: none;
+        line-height: 24px;
+      }
+
+      .composer textarea::placeholder {
+        color: var(--muted);
+        opacity: 1;
+      }
+
+      .send-btn {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: var(--on-accent);
+        border: none;
+        border-radius: 50%;
+        transition: opacity 0.15s;
+      }
+
+      .send-btn:hover {
+        opacity: 0.88;
+      }
+
+      .send-btn:disabled {
+        background: var(--soft);
+        color: var(--muted);
+        opacity: 1;
+        cursor: default;
       }
 
       @media (max-width: 600px) {
-        body {
-          padding: 24px 16px 0;
+        .welcome h2 {
+          font-size: 1.5rem;
         }
 
         .examples {
           grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .user-message {
+          max-width: 88%;
+        }
+
+        /* the mark sits above the answer so the text gets the full width */
+        .clio-message {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .typing span {
+          animation: none;
         }
       }
     </style>
   </head>
   <body>
-    <header>
+    <header class="topbar">
       <h1>Clio</h1>
-      <p>Your personal history research assistant</p>
+      <button class="icon-btn" onclick="newConversation()" aria-label="New conversation" title="New conversation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
+          <path d="M18 2v8M14 6h8" />
+        </svg>
+      </button>
     </header>
 
-    <div class="welcome" id="welcome">
-      <p>
-        Ask about ancient Rome, China, and more. Answers come from my history
-        notes and readings, with sources.
-      </p>
-      <div class="examples">
-        <button class="example-card" onclick="askExample(this)">How did Rome defeat Hannibal in the Second Punic War?</button>
-        <button class="example-card" onclick="askExample(this)">How did Octavian become sole ruler of Rome?</button>
-        <button class="example-card" onclick="askExample(this)">What did Shang oracle bones reveal about kingship and religion?</button>
+    <main>
+      <div class="welcome" id="welcome">
+        <h2>What would you like to explore?</h2>
+        <p>
+          Ask about ancient Rome, China, and more. Answers come from my history
+          notes and readings, with sources.
+        </p>
+        <div class="examples">
+          <button class="example-card" onclick="askExample(this)">How did Rome defeat Hannibal in the Second Punic War?</button>
+          <button class="example-card" onclick="askExample(this)">How did Octavian become sole ruler of Rome?</button>
+          <button class="example-card" onclick="askExample(this)">What did Shang oracle bones reveal about kingship and religion?</button>
+        </div>
+      </div>
+
+      <div class="chat" id="chat"></div>
+    </main>
+
+    <div class="composer">
+      <div class="composer-box">
+        <textarea id="question" rows="1" placeholder="Ask a history question..." aria-label="Ask a history question"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="ask()" aria-label="Send" title="Send" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="chat-container" id="chat"></div>
-
-    <div class="loading" id="loading">Thinking...</div>
-
-    <div class="input-container">
-      <div class="input-row">
-        <input
-          type="text"
-          id="question"
-          placeholder="Ask a history question..."
-          onkeydown="if (event.key === 'Enter') ask();"
-        />
-        <button class="ask-btn" onclick="ask()" id="askBtn">Ask</button>
+    <!-- one Clio turn: the mark (a classical column), the typing dots, and the answer that replaces them -->
+    <template id="clioTemplate">
+      <div class="clio-message">
+        <div class="avatar" role="img" aria-label="Clio">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 3h10M3 13h10M5 5.5v5M8 5.5v5M11 5.5v5" />
+          </svg>
+        </div>
+        <div class="clio-body">
+          <div class="typing" role="status" aria-label="Clio is thinking">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="answer"></div>
+        </div>
       </div>
-      <button class="new-btn" id="newBtn" onclick="newConversation()" hidden>
-        New Conversation
-      </button>
-    </div>
+    </template>
 
     <script>
+      const chat = document.getElementById("chat");
+      const welcome = document.getElementById("welcome");
+      const questionInput = document.getElementById("question");
+      const sendBtn = document.getElementById("sendBtn");
+
       let conversationHistory = [];
 
       // true while a response is streaming -> blocks a second send via the Enter key
@@ -358,108 +608,144 @@
         window.scrollTo(0, document.documentElement.scrollHeight);
       }
 
+      // fit the textarea to its text (CSS max-height caps it) and only enable Send when there is something to send
+      function updateComposer() {
+        questionInput.style.height = "auto";
+        questionInput.style.height = `${questionInput.scrollHeight}px`;
+        questionInput.style.overflowY = questionInput.scrollHeight > 200 ? "auto" : "hidden";
+        sendBtn.disabled = isStreaming || !questionInput.value.trim();
+      }
+
+      function setQuestion(text) {
+        questionInput.value = text;
+        updateComposer();
+      }
+
+      questionInput.addEventListener("input", updateComposer);
+      window.addEventListener("resize", updateComposer);
+
+      // Enter sends, Shift+Enter adds a newline
+      // isComposing -> Enter is confirming Chinese/Japanese/Korean input, not sending
+      questionInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+          event.preventDefault();
+          ask();
+        }
+      });
+
       // resets the page back to "ready for a question" after a request finishes or is cancelled
       function setIdle() {
         isStreaming = false;
         currentController = null;
-        document.getElementById("loading").style.display = "none";
-        document.getElementById("askBtn").disabled = false;
-      }
-
-      // the start screen and New Conversation swap places -> one is for an empty chat, the other for a started one
-      function showWelcome(show) {
-        document.getElementById("welcome").hidden = !show;
-        document.getElementById("newBtn").hidden = show;
+        updateComposer();
       }
 
       // example cards go through the input so they behave exactly like a typed question
       function askExample(card) {
-        document.getElementById("question").value = card.textContent.trim();
+        setQuestion(card.textContent.trim());
         ask();
       }
 
+      // turn [3], [1][2] and [1, 2] in the rendered answer into small number badges
+      function styleCitations(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (!walker.currentNode.parentElement.closest("code, pre, a")) textNodes.push(walker.currentNode);
+        }
+
+        for (const node of textNodes) {
+          // split with a capture group -> odd entries are the citation numbers
+          const parts = node.textContent.split(/\s*\[(\d+(?:\s*,\s*\d+)*)\]/);
+          if (parts.length === 1) continue;
+
+          const fragment = document.createDocumentFragment();
+          parts.forEach((part, i) => {
+            if (i % 2 === 0) {
+              fragment.append(part);
+              return;
+            }
+            for (const number of part.split(",")) {
+              const badge = document.createElement("sup");
+              badge.className = "cite";
+              badge.textContent = number.trim();
+              fragment.append(badge);
+            }
+          });
+          node.replaceWith(fragment);
+        }
+      }
+
       // sanitize marked's output -> the answer (and the notes it quotes) could contain raw HTML
-      function renderMarkdown(text) {
-        return DOMPurify.sanitize(marked.parse(text));
+      function renderAnswer(element, text) {
+        element.innerHTML = DOMPurify.sanitize(marked.parse(text));
+        styleCitations(element);
       }
 
-      // build the sources list with textContent so file names are never parsed as HTML
+      // "1. The First Two Punic Wars.docx" -> "The First Two Punic Wars"
+      // the leading number is the note's order in its folder and would clash with the citation number
+      function shortSourceName(fileName) {
+        return fileName.replace(/\.(docx|pdf)$/i, "").replace(/^\d+\.\s+/, "");
+      }
+
+      // build the source chips with textContent so file names are never parsed as HTML
       function renderSources(sources) {
-        const sourcesDiv = document.createElement("div");
-        sourcesDiv.className = "sources";
-        const heading = document.createElement("span");
-        heading.textContent = "Sources";
         const list = document.createElement("ol");
-        for (const s of sources) {
-          const item = document.createElement("li");
-          item.textContent = s.split("/").pop();
-          list.appendChild(item);
-        }
-        sourcesDiv.appendChild(heading);
-        sourcesDiv.appendChild(list);
-        return sourcesDiv;
+        list.className = "sources";
+        list.setAttribute("aria-label", "Sources");
+        sources.forEach((source, i) => {
+          const fileName = source.split("/").pop();
+          const chip = document.createElement("li");
+          chip.title = fileName;
+
+          // numbered to match the inline citations in the answer
+          const number = document.createElement("span");
+          number.className = "source-number";
+          number.textContent = i + 1;
+
+          const name = document.createElement("span");
+          name.className = "source-name";
+          name.textContent = shortSourceName(fileName);
+
+          chip.append(number, name);
+          list.append(chip);
+        });
+        return list;
       }
 
-      function appendMessage(role, content, sources = []) {
-        const chat = document.getElementById("chat");
-
+      function appendUserMessage(text) {
         const message = document.createElement("div");
-        message.className = `message ${role === "user" ? "user-message" : "clio-message"}`;
+        message.className = "user-message";
+        message.textContent = text;
+        chat.append(message);
+      }
 
-        const label = document.createElement("div");
-        label.className = "message-label";
-        label.textContent = role === "user" ? "You" : "Clio";
-
-        const bubble = document.createElement("div");
-        bubble.className = "message-bubble";
-
-        if (role === "user") {
-          bubble.textContent = content;
-        } else {
-          bubble.innerHTML = renderMarkdown(content);
-        }
-
-        message.appendChild(label);
-        message.appendChild(bubble);
-
-        if (sources.length > 0) {
-          message.appendChild(renderSources(sources));
-        }
-
-        chat.appendChild(message);
-        scrollToBottom();
+      // adds a Clio turn showing the typing dots and returns the parts the stream writes into
+      function appendClioMessage() {
+        const message = document.getElementById("clioTemplate").content.firstElementChild.cloneNode(true);
+        chat.append(message);
+        return {
+          body: message.querySelector(".clio-body"),
+          typing: message.querySelector(".typing"),
+          answer: message.querySelector(".answer"),
+        };
       }
 
       async function ask() {
-        const question = document.getElementById("question").value.trim();
+        const question = questionInput.value.trim();
         if (!question || isStreaming) return;
         isStreaming = true;
 
         const controller = new AbortController();
         currentController = controller;
 
-        showWelcome(false);
+        welcome.hidden = true;
+        setQuestion("");
 
-        // show user message immediately
-        appendMessage("user", question);
-        document.getElementById("question").value = "";
-
-        document.getElementById("loading").style.display = "block";
-        document.getElementById("askBtn").disabled = true;
-
-        // create an empty Clio message bubble to stream into
-        const chat = document.getElementById("chat");
-        const message = document.createElement("div");
-        message.className = "message clio-message";
-        const label = document.createElement("div");
-        label.className = "message-label";
-        label.textContent = "Clio";
-        const bubble = document.createElement("div");
-        bubble.className = "message-bubble";
-        bubble.innerHTML = "";
-        message.appendChild(label);
-        message.appendChild(bubble);
-        chat.appendChild(message);
+        // show the question and the typing dots immediately
+        appendUserMessage(question);
+        const { body, typing, answer } = appendClioMessage();
+        scrollToBottom();
 
         let fullAnswer = "";
         let receivedDone = false;
@@ -472,7 +758,7 @@
             signal: controller.signal,
           });
 
-          // error responses (e.g. 422, 500) have no data: lines -> surface them instead of leaving an empty bubble
+          // error responses (e.g. 422, 500) have no data: lines -> surface them instead of leaving an empty answer
           if (!res.ok) {
             const detail = await res.text();
             throw new Error(`${res.status} ${res.statusText}${detail ? ` - ${detail}` : ""}`);
@@ -505,17 +791,20 @@
                 const follow = isNearBottom();
 
                 if (data.type === "token") {
+                  // the first token replaces the typing dots
+                  typing.remove();
+
                   // append token to full answer and re-render markdown
                   fullAnswer += data.text;
-                  bubble.innerHTML = renderMarkdown(fullAnswer);
+                  renderAnswer(answer, fullAnswer);
                 } else if (data.type === "done") {
                   receivedDone = true;
 
                   // update conversation history
                   conversationHistory = data.history;
 
-                  // add sources below the bubble
-                  message.appendChild(renderSources(data.sources));
+                  // add sources below the answer
+                  if (data.sources.length > 0) body.append(renderSources(data.sources));
                 }
 
                 // only follow the stream if the reader hasn't scrolled up to read something else
@@ -535,16 +824,18 @@
           // cancelled by New Conversation -> the message is already gone, nothing to show
           if (err.name === "AbortError") return;
 
-          if (fullAnswer) {
-            // keep the partial answer and add the error below it
-            const note = document.createElement("div");
-            note.className = "error-note";
-            note.textContent = `Error: ${err.message}. This answer won't be included in the conversation history.`;
-            message.appendChild(note);
-          } else {
-            bubble.textContent = "Error: " + err.message;
-          }
+          // keep any partial answer and add the error below it
+          const follow = isNearBottom();
+          const note = document.createElement("div");
+          note.className = "error-note";
+          note.textContent = fullAnswer
+            ? `Error: ${err.message}. This answer won't be included in the conversation history.`
+            : `Error: ${err.message}`;
+          body.append(note);
+          if (follow) scrollToBottom();
         } finally {
+          typing.remove();
+
           // skip if New Conversation already cancelled this request and reset the page
           if (currentController === controller) setIdle();
         }
@@ -558,9 +849,9 @@
         }
 
         conversationHistory = [];
-        document.getElementById("question").value = "";
-        document.getElementById("chat").innerHTML = "";
-        showWelcome(true);
+        setQuestion("");
+        chat.innerHTML = "";
+        welcome.hidden = false;
       }
     </script>
   </body>
