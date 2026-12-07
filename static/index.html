@@ -18,10 +18,12 @@
         background: #f5f5f0;
         color: #1a1a1a;
         min-height: 100vh;
+        /* dvh follows the phone browser's collapsing address bar, vh above is the fallback */
+        min-height: 100dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 40px 20px;
+        padding: 40px 20px 0;
       }
 
       header {
@@ -39,6 +41,51 @@
         color: #666;
         margin-top: 8px;
         font-style: italic;
+      }
+
+      /* start screen -> only shown while the chat is empty */
+      .welcome {
+        width: 100%;
+        max-width: 720px;
+        margin-bottom: 24px;
+      }
+
+      .welcome[hidden],
+      .new-btn[hidden] {
+        display: none;
+      }
+
+      .welcome p {
+        text-align: center;
+        text-wrap: balance;
+        line-height: 1.5;
+        color: #666;
+        margin-bottom: 24px;
+      }
+
+      .examples {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .example-card {
+        padding: 16px;
+        background: white;
+        color: inherit;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+
+      .example-card:hover,
+      .example-card:focus-visible {
+        border-color: #888;
       }
 
       .chat-container {
@@ -68,6 +115,7 @@
         padding: 16px 20px;
         border-radius: 12px;
         line-height: 1.7;
+        overflow-wrap: break-word;
       }
 
       .user-message .message-label {
@@ -85,6 +133,9 @@
         background: white;
         border: 1px solid #ddd;
         align-self: flex-start;
+        /* wide tables and code scroll inside the bubble instead of widening the page */
+        max-width: 100%;
+        overflow-x: auto;
       }
 
       .clio-message .message-bubble h1,
@@ -148,6 +199,7 @@
         font-family: monospace;
         font-size: 0.78rem;
         counter-increment: source;
+        overflow-wrap: anywhere;
       }
 
       /* number sources as [1], [2], ... to match the inline citations in the answer */
@@ -155,7 +207,13 @@
         content: "[" counter(source) "] ";
       }
 
+      /* sticky, not fixed -> it keeps its own space in the page, so the last answer never ends up behind it */
       .input-container {
+        position: sticky;
+        bottom: 0;
+        margin-top: auto;
+        padding: 12px 0 16px;
+        background: #f5f5f0;
         width: 100%;
         max-width: 720px;
         display: flex;
@@ -170,6 +228,7 @@
 
       input {
         flex: 1;
+        min-width: 0;
         padding: 14px 18px;
         font-size: 1rem;
         border: 1px solid #ddd;
@@ -231,6 +290,16 @@
         font-size: 0.85rem;
         color: #b3261e;
       }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 24px 16px 0;
+        }
+
+        .examples {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -238,6 +307,18 @@
       <h1>Clio</h1>
       <p>Your personal history research assistant</p>
     </header>
+
+    <div class="welcome" id="welcome">
+      <p>
+        Ask about ancient Rome, China, and more. Answers come from my history
+        notes and readings, with sources.
+      </p>
+      <div class="examples">
+        <button class="example-card" onclick="askExample(this)">How did Rome defeat Hannibal in the Second Punic War?</button>
+        <button class="example-card" onclick="askExample(this)">How did Octavian become sole ruler of Rome?</button>
+        <button class="example-card" onclick="askExample(this)">What did Shang oracle bones reveal about kingship and religion?</button>
+      </div>
+    </div>
 
     <div class="chat-container" id="chat"></div>
 
@@ -253,7 +334,7 @@
         />
         <button class="ask-btn" onclick="ask()" id="askBtn">Ask</button>
       </div>
-      <button class="new-btn" onclick="newConversation()">
+      <button class="new-btn" id="newBtn" onclick="newConversation()" hidden>
         New Conversation
       </button>
     </div>
@@ -283,6 +364,18 @@
         currentController = null;
         document.getElementById("loading").style.display = "none";
         document.getElementById("askBtn").disabled = false;
+      }
+
+      // the start screen and New Conversation swap places -> one is for an empty chat, the other for a started one
+      function showWelcome(show) {
+        document.getElementById("welcome").hidden = !show;
+        document.getElementById("newBtn").hidden = show;
+      }
+
+      // example cards go through the input so they behave exactly like a typed question
+      function askExample(card) {
+        document.getElementById("question").value = card.textContent.trim();
+        ask();
       }
 
       // sanitize marked's output -> the answer (and the notes it quotes) could contain raw HTML
@@ -344,6 +437,8 @@
 
         const controller = new AbortController();
         currentController = controller;
+
+        showWelcome(false);
 
         // show user message immediately
         appendMessage("user", question);
@@ -465,6 +560,7 @@
         conversationHistory = [];
         document.getElementById("question").value = "";
         document.getElementById("chat").innerHTML = "";
+        showWelcome(true);
       }
     </script>
   </body>
