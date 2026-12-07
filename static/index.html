@@ -9,34 +9,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.16/purify.min.js"></script>
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #ffffff;
-        --surface: #ffffff;
-        --soft: #f0f1f3;
-        --border: #dcdfe4;
-        --text: #1b1e23;
-        --muted: #626873;
+        --serif: "EB Garamond", Garamond, Georgia, serif;
+        --bg: #faf7f0;
+        --surface: #fffdf8;
+        --soft: #efeae0;
+        --border: #ddd5c7;
+        --text: #211e1a;
+        --muted: #665f55;
         --accent: #1f4e8c;
         --accent-soft: #e4ecf7;
         --on-accent: #ffffff;
         --error: #b3261e;
-        --shadow: 0 2px 12px rgba(20, 30, 50, 0.08);
+        --shadow: 0 2px 12px rgba(60, 45, 20, 0.08);
       }
 
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #16181c;
-          --surface: #202328;
-          --soft: #2a2e35;
-          --border: #3a3f48;
-          --text: #e8eaed;
-          --muted: #a0a6b1;
+          --bg: #191714;
+          --surface: #23201c;
+          --soft: #2e2a25;
+          --border: #423d35;
+          --text: #ece8e1;
+          --muted: #aba396;
           --accent: #8fb8ec;
           --accent-soft: #25364d;
           --on-accent: #12233a;
@@ -98,7 +99,8 @@
       }
 
       .topbar h1 {
-        font-size: 1.1rem;
+        font-family: var(--serif);
+        font-size: 1.45rem;
         font-weight: 600;
       }
 
@@ -137,10 +139,16 @@
       }
 
       .welcome h2 {
-        font-size: 1.75rem;
+        font-family: var(--serif);
+        font-size: 2.2rem;
         font-weight: 600;
         line-height: 1.25;
         text-wrap: balance;
+      }
+
+      .welcome .tagline {
+        margin: 4px 0 0;
+        font-size: 0.875rem;
       }
 
       .welcome p {
@@ -228,19 +236,21 @@
       .answer h3,
       .answer h4 {
         margin: 24px 0 8px;
+        font-family: var(--serif);
         font-weight: 600;
         line-height: 1.35;
       }
 
+      /* Garamond looks smaller than Inter at the same size, so these run a little large */
       .answer h1 {
-        font-size: 1.35rem;
+        font-size: 1.6rem;
       }
       .answer h2 {
-        font-size: 1.2rem;
+        font-size: 1.42rem;
       }
       .answer h3,
       .answer h4 {
-        font-size: 1.05rem;
+        font-size: 1.25rem;
       }
 
       .answer p,
@@ -502,7 +512,7 @@
 
       @media (max-width: 600px) {
         .welcome h2 {
-          font-size: 1.5rem;
+          font-size: 1.85rem;
         }
 
         .examples {
@@ -542,6 +552,7 @@
     <main>
       <div class="welcome" id="welcome">
         <h2>What would you like to explore?</h2>
+        <p class="tagline">Clio, muse of history</p>
         <p>
           Ask about ancient Rome, China, and more. Answers come from my history
           notes and readings, with sources.
