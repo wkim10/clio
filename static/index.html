@@ -769,6 +769,17 @@
             signal: controller.signal,
           });
 
+          // over a rate limit -> show the server's friendly message as Clio's reply, not as an error
+          if (res.status === 429) {
+            let message = "Clio is resting. Try again in a bit.";
+            try {
+              message = (await res.json()).message || message;
+            } catch {}
+            typing.remove();
+            answer.textContent = message;
+            return;
+          }
+
           // error responses (e.g. 422, 500) have no data: lines -> surface them instead of leaving an empty answer
           if (!res.ok) {
             const detail = await res.text();

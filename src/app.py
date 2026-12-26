@@ -1,13 +1,19 @@
 from typing import Literal
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 import json
+import logging
+import os
 
 # shared RAG pieces live in query.py -> the ChromaDB and Anthropic clients are created once there
 # and reused across all requests (importing query.py also loads the .env file)
 from src.query import anthropic_client, retrieve, build_system_prompt, MODEL, MAX_TOKENS
+from src.rate_limit import RateLimited, RateLimiter, client_ip
+
+# app log level (e.g. LOG_LEVEL=DEBUG shows the raw X-Forwarded-For header) -> uvicorn's own logs are separate
+logging.basicConfig(level=os.environ.get("LOG_LEVEL", "WARNING").upper())
 
 # initialize FastAPI app -> FastAPI handles routing, request parsing, and response serialization
 app = FastAPI()
@@ -15,6 +21,18 @@ app = FastAPI()
 # serve files from the static/ folder at the /static URL path
 # allows index.html to load CSS, JS, and other assets
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# limits only the question endpoints (/query and /stream), not the page or static files
+rate_limiter = RateLimiter.from_env()
+
+@app.exception_handler(RateLimited)
+def rate_limited_handler(request, exc):
+    """Over a limit -> 429 with a friendly message the UI shows in Clio's reply spot."""
+    return JSONResponse(
+        status_code=429,
+        content={"error": "rate_limited", "message": exc.message},
+        headers={"Retry-After": str(exc.retry_after)},
+    )
 
 # cap how much conversation history is sent to Claude and back
 # -> keeps prompts (and cost) from growing without limit in long conversations
@@ -97,11 +115,13 @@ def root():
     return FileResponse("static/index.html")
 
 @app.post("/query")
-def query(request: QueryRequest):
+def query(request: QueryRequest, http_request: Request):
     """
     Non-streaming RAG endpoint -> returns the full answer in one response.
     The web UI uses /stream; this is handy for scripts and curl.
     """
+    # checked here, after the body is validated -> malformed requests don't use up the quota
+    rate_limiter.check(client_ip(http_request))
     history, sources, system_prompt, messages = prepare(request)
 
     # call Claude Haiku with the system prompt and conversation history
@@ -124,11 +144,12 @@ def query(request: QueryRequest):
 # a plain def (not async def) so FastAPI runs it in a worker thread
 # -> the blocking ChromaDB query doesn't stall other requests
 @app.post("/stream")
-def stream(request: QueryRequest):
+def stream(request: QueryRequest, http_request: Request):
     """
     Streaming RAG endpoint -> sends response tokens as they are generated
     instead of waiting for the full response.
     """
+    rate_limiter.check(client_ip(http_request))
     history, sources, system_prompt, messages = prepare(request)
 
     # generator function that yields tokens as they arrive from Claude
