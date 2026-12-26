@@ -1,0 +1,161 @@
+# Sources included in the public Clio index (python -m src.ingest --sources public_sources.txt --db chroma_db_public).
+# One path per line; lines starting with # are ignored.
+
+# Own notes
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Bibliography (Won).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Notes on Sources (Won)/Lu Yu, Cha Jing.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Notes on Sources (Won)/Tea in China Chapter 3_ Buddhism and Tea during the Tang Dynasty (42-71).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Notes on Sources (Won)/Tea in China Chapter 4_ Tea Poetry in Tang China (72-95).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Notes on Sources (Won)/The Impact of Buddhism on Chinese Material Culture Chapter 4_ Accidents and Incidentals (220-280).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Project/Presentation Notes (Won).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Studying/Final Exam Review.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Studying/Final Review.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Studying/In-Class Notes/1. Neolithic Period.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 1/1. Hansen, pp. 3-15.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 10/1. Hansen, pp. 237-273.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 10/2. de Bary, pp. 697-714, 720-754.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 11/1. Hansen, pp. 275-343.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 11/2. de Bary, pp. 764-778.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 12/1. Hansen, pp. 345-383.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 12/2. de Bary, pp. 819-840, 841-855, 887-899.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 2/2. Hansen, Chapter 1_ The Beginnings of the Written Record (ca. 1200 B.C. – 771 B.C.).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 2/3. de Bary, pp. 3-23, Chapter 1_ The Oracle-Bone Inscriptions of the Late Shang Dynasty.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 4/1. Hansen, pp. 57-89.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 4/2. de Bary, pp. 44-63 [Analects of Confucius].docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 4/3. de Bary, pp. 114-134 [Mencius].docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 4/4. de Bary, pp. 159-183 [Xunzi].docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 5/1. Hansen, pp. 91-105.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 5/2. de Bary, pp. 190-206.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 6/1. Hansen, pp. 106-137.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 6/2. de Bary, pp. 227-231, 292-318.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 7/Mid-Term Prep.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 8/1. Hansen, pp. 141-171.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 8/2. de Bary, pp. 415-432.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 9/1. Hansen, pp. 173-234.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 9/2. de Bary, pp. 540-553, 568-586.docx
+data/google_docs/Current World Leaders.docx
+data/google_docs/Events.docx
+data/google_docs/Figures 2.0.docx
+data/google_docs/Figures/Figures 3.0.docx
+data/google_docs/Figures/World War I Figures.docx
+data/google_docs/Figures/World War II Figures.docx
+data/google_docs/History/AP/APUSH/AP Notes/Chapter 1_ New World Beginnings (33,000 BCE - 1680 CE).docx
+data/google_docs/History/Biographies/Napoleon Bonaparte.docx
+data/google_docs/History/Romans.docx
+
+# Own essays, papers and exam answers (Google Doc kept where a PDF copy also exists)
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Final Exam (Won Kim).docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 11/3. Week 11 Reading Response.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 2/Week 2 Response.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 3/Museum Paper.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 4/Week 4 Reading Response.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 5/Week 5 Reading Response.docx
+data/google_docs/College Courses/Google Docs/HIST-0040 History of Pre-Modern China/Week 6/Week 6 Reading Response.docx
+data/google_docs/College Courses/Google Docs/HIST-0041/Final Paper/Final Paper.docx
+data/google_docs/College Courses/Google Docs/HIST-0041/Museum Paper/Museum Paper Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/1. Essay I/Essay I Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/2. Essay II/Essay II Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/3. Early Examination/Essay.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/4. Essay IV/Essay IV Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/5. Essay V/Essay V Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/6. Combined Essay VI & VII/Essay VI & VII Final.docx
+data/google_docs/College Courses/Google Docs/HIST-0054/7. Essay VIII & IX/Essay VIII & IX Final.docx
+data/google_docs/College Courses/Local/ARCH-0128/Art Gallery Assignment Individual Submission (Won Kim).pdf
+data/google_docs/College Courses/Local/ARCH-0128/Grant Proposal (Won Kim).pdf
+data/google_docs/College Courses/Local/ARCH-0128/Test 1 (Won Kim).pdf
+data/google_docs/College Courses/Local/ARCH-0128/Test 2 (Won Kim).pdf
+data/google_docs/College Courses/Local/ARCH-0128/Test 3 (Won Kim).pdf
+data/google_docs/College Courses/Local/CLS-0038/Recitation Reflection (Won Kim).pdf
+
+# Wikipedia and OpenStax
+data/google_docs/Events (Wikipedia).docx
+data/google_docs/Figures (Wikipedia).docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of China.docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of Japan.docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of Korea.docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of North Korea.docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of South Korea.docx
+data/google_docs/History/General Wikipedia Notes/History of Asia/History of Thailand.docx
+data/google_docs/History/General Wikipedia Notes/History of Europe/Rome/History of Ancient Rome.docx
+data/google_docs/History/General Wikipedia Notes/History of Europe/Rome/History of the Roman Empire.docx
+data/google_docs/History/General Wikipedia Notes/History of North America/History of the United States (U.S. History).docx
+data/google_docs/History/General Wikipedia Notes/History of North America/History of the United States 2.0.docx
+data/google_docs/History/General Wikipedia Notes/History of North America/History of the United States.docx
+data/google_docs/History/Openstax/U.S. History/1. The Americas, Europe, and Africa Before 1492.docx
+data/google_docs/History/Openstax/U.S. History/1. The Americas, Europe, and Africa Before 1492/1.1 The Americas.docx
+data/google_docs/History/Openstax/U.S. History/1. The Americas, Europe, and Africa Before 1492/1.2 Europe on the Brink of Change.docx
+data/google_docs/History/Openstax/U.S. History/1. The Americas, Europe, and Africa Before 1492/1.3 West Africa and the Role of Slavery.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840/10.1 A New Political Style_ From John Quincy Adams to Andrew Jackson.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840/10.2 The Rise of American Democracy.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840/10.3 The Nullification Crisis and the Bank War.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840/10.4 Indian Removal.docx
+data/google_docs/History/Openstax/U.S. History/10. Jacksonian Democracy, 1820-1840/10.5 The Tyranny and Triumph of the Majority.docx
+data/google_docs/History/Openstax/U.S. History/11. A Nation on the Move_ Westward Expansion, 1800 - 1860/11.1 Lewis and Clark.docx
+data/google_docs/History/Openstax/U.S. History/2. Early Globalization_ The Atlantic World, 1492-1650.docx
+data/google_docs/History/Openstax/U.S. History/2. Early Globalization_ The Atlantic World, 1492-1650/2.1 Portuguese Exploration and Spanish Conquest.docx
+data/google_docs/History/Openstax/U.S. History/2. Early Globalization_ The Atlantic World, 1492-1650/2.2 Religious Upheavals in the Developing Atlantic World.docx
+data/google_docs/History/Openstax/U.S. History/2. Early Globalization_ The Atlantic World, 1492-1650/2.3 Challenges to Spain’s Supremacy.docx
+data/google_docs/History/Openstax/U.S. History/2. Early Globalization_ The Atlantic World, 1492-1650/2.4 New Worlds in the Americas_ Labor, Commerce, and the Columbian Exchange.docx
+data/google_docs/History/Openstax/U.S. History/3. Creating New Social Orders_ Colonial Societies, 1500-1700.docx
+data/google_docs/History/Openstax/U.S. History/3. Creating New Social Orders_ Colonial Societies, 1500-1700/3.1 Spanish Exploration and Colonial Society.docx
+data/google_docs/History/Openstax/U.S. History/3. Creating New Social Orders_ Colonial Societies, 1500-1700/3.2 Colonial Rivalries_ Dutch and French Colonial Ambitions.docx
+data/google_docs/History/Openstax/U.S. History/3. Creating New Social Orders_ Colonial Societies, 1500-1700/3.3 English Settlements in America.docx
+data/google_docs/History/Openstax/U.S. History/3. Creating New Social Orders_ Colonial Societies, 1500-1700/3.4 The Impact of Colonization.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763/4.1 Charles II and the Restoration Colonies.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763/4.2 The Glorious Revolution and the English Empire.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763/4.3 An Empire of Slavery and the Consumer Revolution.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763/4.4 Great Awakening and Enlightenment.docx
+data/google_docs/History/Openstax/U.S. History/4. Rule Britannia! The English Empire, 1660-1763/4.5 Wars for Empire.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774/5.1 Confronting the National Debt_ The Aftermath of the French and Indian War.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774/5.2 The Stamp Act and the Sons and Daughters of Liberty.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774/5.3 The Townshend Acts and Colonial Protest.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774/5.4 The Destruction of the Tea and the Coercive Acts.docx
+data/google_docs/History/Openstax/U.S. History/5. Imperial Reforms and Colonial Protests, 1763-1774/5.5 Disaffection_ The First Continental Congress and American Identity.docx
+data/google_docs/History/Openstax/U.S. History/6. America_s War for Independence, 1775-1783.docx
+data/google_docs/History/Openstax/U.S. History/6. America_s War for Independence, 1775-1783/6.1 Britain’s Law-and-Order Strategy and Its Consequences.docx
+data/google_docs/History/Openstax/U.S. History/6. America_s War for Independence, 1775-1783/6.2 The Early Years of the Revolution.docx
+data/google_docs/History/Openstax/U.S. History/6. America_s War for Independence, 1775-1783/6.3 War in the South.docx
+data/google_docs/History/Openstax/U.S. History/6. America_s War for Independence, 1775-1783/6.4 Identity During the American Revolution.docx
+data/google_docs/History/Openstax/U.S. History/7. Creating Republican Governments, 1776-1790.docx
+data/google_docs/History/Openstax/U.S. History/7. Creating Republican Governments, 1776-1790/7.1 Common Sense_ From Monarchy to an American Republic.docx
+data/google_docs/History/Openstax/U.S. History/7. Creating Republican Governments, 1776-1790/7.2 How Much Revolutionary Change_.docx
+data/google_docs/History/Openstax/U.S. History/7. Creating Republican Governments, 1776-1790/7.3 Debating Democracy.docx
+data/google_docs/History/Openstax/U.S. History/7. Creating Republican Governments, 1776-1790/7.4 The Constitutional Convention and Federal Constitution.docx
+data/google_docs/History/Openstax/U.S. History/8. Growing Pains_ The New Republic, 1790-1820.docx
+data/google_docs/History/Openstax/U.S. History/8. Growing Pains_ The New Republic, 1790-1820/8.1 Competing Visions_ Federalists and Democratic-Republicans.docx
+data/google_docs/History/Openstax/U.S. History/8. Growing Pains_ The New Republic, 1790-1820/8.2 The New American Republic.docx
+data/google_docs/History/Openstax/U.S. History/8. Growing Pains_ The New Republic, 1790-1820/8.3 Partisan Politics.docx
+data/google_docs/History/Openstax/U.S. History/8. Growing Pains_ The New Republic, 1790-1820/8.4 The United States Goes Back to War.docx
+data/google_docs/History/Openstax/U.S. History/9. Industrial Transformation in the North, 1800-1850.docx
+data/google_docs/History/Openstax/U.S. History/9. Industrial Transformation in the North, 1800-1850/9.1 Early Industrialization in the Northeast.docx
+data/google_docs/History/Openstax/U.S. History/9. Industrial Transformation in the North, 1800-1850/9.2 A Vibrant Capitalist Republic.docx
+data/google_docs/History/Openstax/U.S. History/9. Industrial Transformation in the North, 1800-1850/9.3 On the Move_ The Transportation Revolution.docx
+data/google_docs/History/Openstax/U.S. History/9. Industrial Transformation in the North, 1800-1850/9.4 A New Social Order_ Class Divisions.docx
+data/google_docs/History/Wikipedia Notes 2.0/Ancient Rome/Julio-Claudian Dynasty.docx
+data/google_docs/History/Wikipedia Notes 2.0/France/History of France.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Asuka Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Heian Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/History of Japan.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Japanese Paleolithic.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Jōmon Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Kamakura Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Kofun Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Muromachi Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Nara Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Sengoku Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Japan/Yayoi Period.docx
+data/google_docs/History/Wikipedia Notes 2.0/Korea/Syngman Rhee.docx
+data/google_docs/History/Wikipedia Notes 2.0/United States/1. Presidency of George Washington.docx
+data/google_docs/History/Wikipedia Notes 2.0/United States/2. Presidency of John Adams.docx
+data/google_docs/History/Wikipedia Notes 2.0/United States/3. Presidency of Thomas Jefferson.docx
+data/google_docs/History/Wikipedia Notes 2.0/United States/4. Presidency of James Madison.docx
+data/google_docs/History/Wikipedia Notes 2.0/United States/5. Presidency of James Monroe.docx
+data/google_docs/Nations (Wikipedia).docx
+
+# Public-domain texts
+data/google_docs/College Courses/Local/HIST-0054/Readings/Readings/Congo Readings/Atrocities in the Congo_ The Casement Report, 1903.pdf
+data/google_docs/College Courses/Local/HIST-0054/Readings/Readings/Congo Readings/Modern History Sourcebook_ Edward Morel_ Black Man_s Burden 1903.pdf
+data/google_docs/College Courses/Local/HIST-0054/Readings/Readings/Rerum Novarum (May 15, 1891) _ LEO XIII.pdf

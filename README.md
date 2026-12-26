@@ -36,6 +36,8 @@ Clio is built on my personal history knowledge base accumulated over several yea
 
 ~5,670 chunks ingested across 500+ documents.
 
+Some notes include text from Wikipedia (CC BY-SA 4.0) and OpenStax (CC BY 4.0).
+
 ## How It Works
 
 ```

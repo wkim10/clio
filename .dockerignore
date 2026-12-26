@@ -5,3 +5,4 @@ __pycache__
 .DS_Store
 data/
 chroma_db/
+chroma_db_public/

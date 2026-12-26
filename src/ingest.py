@@ -1,4 +1,4 @@
-import os
+import argparse
 import chromadb
 import docx2txt
 import pypdf
@@ -7,10 +7,6 @@ from dotenv import load_dotenv
 
 # load environment variables from .env file
 load_dotenv()
-
-# initialize a persistent ChromaDB client -> stores the vector database on disk
-# so embeddings are saved between runs and don't need to be recomputed
-client = chromadb.PersistentClient(path="./chroma_db")
 
 COLLECTION_NAME = "clio"
 
@@ -88,28 +84,45 @@ def ingest_file(collection, path, data_path):
 
     return len(chunks)
 
-def ingest_directory(data_dir):
-    """
-    Recursively find and ingest all .docx and .pdf files in a directory.
+def read_sources_list(sources_file):
+    """Paths to ingest, one per line -> blank lines and lines starting with # are ignored."""
+    lines = Path(sources_file).read_text().splitlines()
+    paths = [Path(line.strip()) for line in lines if line.strip() and not line.strip().startswith("#")]
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        raise SystemExit("Files in the sources list don't exist:\n" + "\n".join(missing))
+    return paths
 
-    Skips files containing keywords associated with low-quality content
-    (drafts, downloaded textbooks, system files).
+def ingest_directory(data_dir, db_path="./chroma_db", sources_file=None):
+    """
+    Ingest .docx and .pdf files into a ChromaDB database at db_path.
+
+    Without sources_file: recursively ingests everything in data_dir, skipping files
+    containing keywords associated with low-quality content (drafts, downloaded textbooks, system files).
+    With sources_file: ingests exactly the files it lists (e.g. public_sources.txt).
     """
     data_path = Path(data_dir)
+
+    # a persistent ChromaDB client stores the vector database on disk
+    # so embeddings are saved between runs and don't need to be recomputed
+    # (created here, not at import -> building one database never opens another)
+    client = chromadb.PersistentClient(path=db_path)
 
     # rebuild the collection from scratch so chunks from deleted or renamed files don't linger
     if COLLECTION_NAME in [c.name for c in client.list_collections()]:
         client.delete_collection(COLLECTION_NAME)
     collection = client.create_collection(COLLECTION_NAME)
 
-    # rglob recursively finds all matching files in all subdirectories
-    files = list(data_path.rglob("*.docx")) + list(data_path.rglob("*.pdf"))
+    if sources_file:
+        files = read_sources_list(sources_file)
+    else:
+        # rglob recursively finds all matching files in all subdirectories
+        files = list(data_path.rglob("*.docx")) + list(data_path.rglob("*.pdf"))
+        # skip draft files, libgen downloads, and mac system files
+        files = [f for f in files if not any(skip in str(f).lower() for skip in ["draft", "libgen", ".ds_store"])]
 
     total_chunks = 0
     for file in files:
-        # skip draft files, libgen downloads, and mac system files
-        if any(skip in str(file).lower() for skip in ["draft", "libgen", ".ds_store"]):
-            continue
 
         print(f"Ingesting: {file.name}")
         chunks = ingest_file(collection, file, data_path)
@@ -119,5 +132,10 @@ def ingest_directory(data_dir):
     print(f"\nDone! Total chunks: {total_chunks}")
 
 if __name__ == "__main__":
-    # entry point -> ingest everything in the data/ directory
-    ingest_directory("data/")
+    # default: ingest everything in data/ into chroma_db/
+    # public index: python -m src.ingest --sources public_sources.txt --db chroma_db_public
+    parser = argparse.ArgumentParser(description="Build Clio's ChromaDB index.")
+    parser.add_argument("--db", default="./chroma_db", help="folder for the ChromaDB database")
+    parser.add_argument("--sources", help="file listing the paths to ingest, one per line")
+    args = parser.parse_args()
+    ingest_directory("data/", db_path=args.db, sources_file=args.sources)
