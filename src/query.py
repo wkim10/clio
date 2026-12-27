@@ -1,3 +1,4 @@
+import os
 import chromadb
 import anthropic
 from pathlib import Path
@@ -13,7 +14,9 @@ N_RESULTS = 10
 
 # connect to the existing ChromaDB database on disk
 # this must already exist -> run ingest.py first to create it
-client = chromadb.PersistentClient(path="./chroma_db")
+# CLIO_INDEX_DIR picks the folder (default chroma_db, same as fetch_index.py)
+# -> e.g. the eval script points it at chroma_db_public locally
+client = chromadb.PersistentClient(path=os.environ.get("CLIO_INDEX_DIR", "chroma_db"))
 
 # get the "clio" collection -> raises an error if it doesn't exist
 collection = client.get_collection("clio")
