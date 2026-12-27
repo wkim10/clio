@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from typing import Literal
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
@@ -16,8 +17,21 @@ from src.rate_limit import RateLimited, RateLimiter, client_ip
 # app log level (e.g. LOG_LEVEL=DEBUG shows the raw X-Forwarded-For header) -> uvicorn's own logs are separate
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "WARNING").upper())
 
+@asynccontextmanager
+async def lifespan(app):
+    """
+    Startup: run one throwaway retrieval so the first real question doesn't pay
+    for loading the embedding model (~6 s on a fresh Cloud Run instance).
+    uvicorn runs this before it opens the port -> no request can arrive mid-warm-up.
+    No Claude call.
+    """
+    start = metrics.now()
+    retrieve("warm up")
+    metrics.log_event("warmup", warmup_ms=metrics.ms_since(start))
+    yield
+
 # initialize FastAPI app -> FastAPI handles routing, request parsing, and response serialization
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 # serve files from the static/ folder at the /static URL path
 # allows index.html to load CSS, JS, and other assets

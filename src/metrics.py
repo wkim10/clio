@@ -65,6 +65,11 @@ def cost_usd(model, counts):
     return round(total / 1_000_000, 6)
 
 
+def log_event(event, **fields):
+    """Log one JSON line for a non-question event (e.g. the startup warm-up)."""
+    logger.info(json.dumps({"severity": "INFO", "event": event, **fields}))
+
+
 def log_question_metrics(*, endpoint, model, k, ttft_ms, retrieval_ms, model_ttft_ms, total_ms, usage):
     """Log ONE JSON line for a finished question."""
     counts = usage_counts(usage)
