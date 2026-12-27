@@ -10,7 +10,12 @@ load_dotenv()
 # settings shared by the CLI below and the web app (app.py imports these)
 MODEL = "claude-haiku-4-5-20251001"
 MAX_TOKENS = 1000
-N_RESULTS = 10
+# chunks retrieved per question -> 8 matched 10's hit rate with ~20% fewer input tokens (eval/results_k.md)
+# override with the CLIO_RETRIEVAL_K env var
+def retrieval_k(env=os.environ):
+    return int(env.get("CLIO_RETRIEVAL_K", "8"))
+
+N_RESULTS = retrieval_k()
 
 # connect to the existing ChromaDB database on disk
 # this must already exist -> run ingest.py first to create it

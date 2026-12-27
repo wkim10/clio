@@ -62,7 +62,7 @@ class MetricsLogTests(unittest.TestCase):
         self.assertEqual(line["event"], "question_metrics")
         self.assertEqual(line["severity"], "INFO")
         self.assertEqual(line["model"], "claude-haiku-4-5-20251001")
-        self.assertEqual(line["k"], 10)
+        self.assertEqual(line["k"], app_module.N_RESULTS)
         self.assertEqual(line["retrieval_ms"], 12.3)
         self.assertGreaterEqual(line["total_ms"], 0)
         self.assertEqual((line["input_tokens"], line["output_tokens"]), (2000, 300))
@@ -95,6 +95,13 @@ class MetricsLogTests(unittest.TestCase):
         with self.assertNoLogs("clio.metrics", level="INFO"):
             res = self.client.post("/query", json={"question": QUESTION})
         self.assertEqual(res.status_code, 429)
+
+
+class RetrievalKTests(unittest.TestCase):
+    def test_default_k_is_8_and_env_overrides_it(self):
+        from src.query import retrieval_k
+        self.assertEqual(retrieval_k({}), 8)
+        self.assertEqual(retrieval_k({"CLIO_RETRIEVAL_K": "5"}), 5)
 
 
 class CostTests(unittest.TestCase):
