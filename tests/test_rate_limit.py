@@ -5,6 +5,7 @@ Claude and ChromaDB are mocked, so these make no API calls.
 """
 
 import unittest
+from types import SimpleNamespace
 from datetime import datetime, timezone
 from unittest import mock
 
@@ -91,11 +92,17 @@ class EndpointTests(unittest.TestCase):
         fake_client.messages.create.return_value.content = [mock.Mock(text="An answer [1]")]
         stream_ctx = fake_client.messages.stream.return_value.__enter__.return_value
         stream_ctx.text_stream = iter(["An answer"])
+        # real numbers, so the metrics line can be serialized
+        usage = SimpleNamespace(input_tokens=100, output_tokens=10, cache_read_input_tokens=None, cache_creation_input_tokens=None)
+        fake_client.messages.create.return_value.usage = usage
+        stream_ctx.get_final_message.return_value.usage = usage
 
         patches = [
             mock.patch.object(app_module, "rate_limiter", self.limiter),
+            # metrics logging has its own tests -> keep this output quiet
+            mock.patch.object(app_module.metrics, "log_question_metrics"),
             mock.patch.object(app_module, "anthropic_client", fake_client),
-            mock.patch.object(app_module, "prepare", return_value=([], ["notes.pdf"], "system", [])),
+            mock.patch.object(app_module, "prepare", return_value=([], ["notes.pdf"], "system", [], 1.0)),
         ]
         for p in patches:
             p.start()

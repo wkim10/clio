@@ -91,7 +91,9 @@ class RateLimiter:
                 hits.popleft()
 
             if len(hits) >= self.per_ip_hour:
-                raise RateLimited(PER_IP_MESSAGE, hits[0] + HOUR_SECONDS - now)
+                # a limit of 0 means no hits to wait out -> retry after a full hour
+                wait = hits[0] + HOUR_SECONDS - now if hits else HOUR_SECONDS
+                raise RateLimited(PER_IP_MESSAGE, wait)
 
             if self._day_count >= self.global_day:
                 midnight = datetime.combine(today + timedelta(days=1), datetime.min.time(), timezone.utc)

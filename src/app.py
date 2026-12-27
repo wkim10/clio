@@ -9,7 +9,8 @@ import os
 
 # shared RAG pieces live in query.py -> the ChromaDB and Anthropic clients are created once there
 # and reused across all requests (importing query.py also loads the .env file)
-from src.query import anthropic_client, retrieve, build_system_prompt, MODEL, MAX_TOKENS
+from src.query import anthropic_client, retrieve, build_system_prompt, MODEL, MAX_TOKENS, N_RESULTS
+from src import metrics
 from src.rate_limit import RateLimited, RateLimiter, client_ip
 
 # app log level (e.g. LOG_LEVEL=DEBUG shows the raw X-Forwarded-For header) -> uvicorn's own logs are separate
@@ -86,10 +87,12 @@ def prepare(request):
     3. Retrieve labeled chunks from ChromaDB
     4. Build the system prompt and the messages array for Claude
 
-    Returns (history, sources, system_prompt, messages).
+    Returns (history, sources, system_prompt, messages, retrieval_ms).
     """
     history = trim_history(request.history)
+    retrieval_start = metrics.now()
     context, sources = retrieve(build_search_query(request.question, history))
+    retrieval_ms = metrics.ms_since(retrieval_start)
 
     # the system prompt holds the instructions and retrieved context,
     # so the messages array stays a clean record of the conversation
@@ -99,7 +102,7 @@ def prepare(request):
     messages = [m.model_dump() for m in history]
     messages.append({"role": "user", "content": request.question})
 
-    return history, sources, system_prompt, messages
+    return history, sources, system_prompt, messages, retrieval_ms
 
 def build_updated_history(history, question, answer):
     """Append the new exchange -> returned to the frontend and sent back on the next request."""
@@ -122,7 +125,9 @@ def query(request: QueryRequest, http_request: Request):
     """
     # checked here, after the body is validated -> malformed requests don't use up the quota
     rate_limiter.check(client_ip(http_request))
-    history, sources, system_prompt, messages = prepare(request)
+    # timing starts after the rate-limit check -> rejected requests aren't measured
+    start = metrics.now()
+    history, sources, system_prompt, messages, retrieval_ms = prepare(request)
 
     # call Claude Haiku with the system prompt and conversation history
     response = anthropic_client.messages.create(
@@ -133,6 +138,13 @@ def query(request: QueryRequest, http_request: Request):
     )
 
     answer = response.content[0].text
+
+    # no streaming here -> the whole answer arrives at once, so there is no time to first token
+    metrics.log_question_metrics(
+        endpoint="/query", model=MODEL, k=N_RESULTS,
+        ttft_ms=None, retrieval_ms=retrieval_ms, model_ttft_ms=None,
+        total_ms=metrics.ms_since(start), usage=response.usage,
+    )
 
     # return the answer, sources, and updated history to the frontend
     return QueryResponse(
@@ -150,12 +162,16 @@ def stream(request: QueryRequest, http_request: Request):
     instead of waiting for the full response.
     """
     rate_limiter.check(client_ip(http_request))
-    history, sources, system_prompt, messages = prepare(request)
+    # timing starts after the rate-limit check -> rejected requests aren't measured
+    start = metrics.now()
+    history, sources, system_prompt, messages, retrieval_ms = prepare(request)
 
     # generator function that yields tokens as they arrive from Claude
     def generate():
         full_answer = ""
+        ttft_ms = model_ttft_ms = None
 
+        model_start = metrics.now()
         with anthropic_client.messages.stream(
             model=MODEL,
             max_tokens=MAX_TOKENS,
@@ -163,11 +179,23 @@ def stream(request: QueryRequest, http_request: Request):
             messages=messages
         ) as stream:
             for text in stream.text_stream:
+                if model_ttft_ms is None:
+                    # first text delta -> measured just before it is sent to the browser
+                    first_text = metrics.now()
+                    model_ttft_ms = metrics.ms_since(model_start, first_text)
+                    ttft_ms = metrics.ms_since(start, first_text)
                 full_answer += text
                 yield f"data: {json.dumps({'type': 'token', 'text': text})}\n\n"
+            usage = stream.get_final_message().usage
 
         # after streaming completes, send sources and updated history
         updated_history = build_updated_history(history, request.question, full_answer)
         yield f"data: {json.dumps({'type': 'done', 'sources': sources, 'history': updated_history})}\n\n"
+
+        metrics.log_question_metrics(
+            endpoint="/stream", model=MODEL, k=N_RESULTS,
+            ttft_ms=ttft_ms, retrieval_ms=retrieval_ms, model_ttft_ms=model_ttft_ms,
+            total_ms=metrics.ms_since(start), usage=usage,
+        )
 
     return StreamingResponse(generate(), media_type="text/event-stream")
