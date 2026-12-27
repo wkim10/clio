@@ -718,11 +718,13 @@
       }
 
       // build the source chips with textContent so file names are never parsed as HTML
-      function renderSources(sources) {
+      // cited: [{number, source}] from the server -> only the sources the answer cites,
+      // keeping their numbers so chip 3 matches [3] even when [2] isn't cited
+      function renderSources(cited) {
         const list = document.createElement("ol");
         list.className = "sources";
         list.setAttribute("aria-label", "Sources");
-        sources.forEach((source, i) => {
+        cited.forEach(({ number: citationNumber, source }) => {
           const fileName = source.split("/").pop();
           const chip = document.createElement("li");
           chip.title = fileName;
@@ -730,7 +732,7 @@
           // numbered to match the inline citations in the answer
           const number = document.createElement("span");
           number.className = "source-number";
-          number.textContent = i + 1;
+          number.textContent = citationNumber;
 
           const name = document.createElement("span");
           name.className = "source-name";
@@ -844,7 +846,9 @@
                   conversationHistory = data.history;
 
                   // add sources below the answer
-                  if (data.sources.length > 0) body.append(renderSources(data.sources));
+                  // older servers send only sources -> show all of them, numbered in order
+                  const cited = data.cited_sources ?? data.sources.map((source, i) => ({ number: i + 1, source }));
+                  if (cited.length > 0) body.append(renderSources(cited));
                 }
 
                 // only follow the stream if the reader hasn't scrolled up to read something else

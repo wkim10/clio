@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 import json
+import re
 import logging
 import os
 
@@ -67,10 +68,17 @@ class QueryRequest(BaseModel):
     question: str
     history: list[Message] = []
 
+class CitedSource(BaseModel):
+    """A source to show under the answer, with the number the answer cites it by."""
+    number: int
+    source: str
+
 class QueryResponse(BaseModel):
     """What we send back -> the generated answer and list of source file paths"""
     answer: str
     sources: list[str]
+    # the sources the answer actually cites (all of them if it cites none) -> what the UI shows
+    cited_sources: list[CitedSource]
     history: list[Message]
 
 def trim_history(history):
@@ -118,6 +126,23 @@ def prepare(request):
 
     return history, sources, system_prompt, messages, retrieval_ms
 
+# the same citation forms the UI turns into badges: [3], [1][2], [1, 2]
+CITATION_PATTERN = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+
+def cited_sources(answer, sources):
+    """
+    The sources the answer cites, keeping their numbers so chips match the inline [n].
+    sources[0] is [1]. Numbers outside the list are ignored.
+    If the answer cites nothing valid (the model skipped the instruction), every source is returned.
+    """
+    cited = {
+        int(number)
+        for group in CITATION_PATTERN.findall(answer)
+        for number in group.split(",")
+    }
+    numbers = sorted(n for n in cited if 1 <= n <= len(sources)) or range(1, len(sources) + 1)
+    return [{"number": n, "source": sources[n - 1]} for n in numbers]
+
 def build_updated_history(history, question, answer):
     """Append the new exchange -> returned to the frontend and sent back on the next request."""
     # model_dump() converts Message objects to dicts -> json.dumps can't serialize pydantic models
@@ -164,6 +189,7 @@ def query(request: QueryRequest, http_request: Request):
     return QueryResponse(
         answer=answer,
         sources=sources,
+        cited_sources=cited_sources(answer, sources),
         history=build_updated_history(history, request.question, answer)
     )
 
@@ -204,7 +230,7 @@ def stream(request: QueryRequest, http_request: Request):
 
         # after streaming completes, send sources and updated history
         updated_history = build_updated_history(history, request.question, full_answer)
-        yield f"data: {json.dumps({'type': 'done', 'sources': sources, 'history': updated_history})}\n\n"
+        yield f"data: {json.dumps({'type': 'done', 'sources': sources, 'cited_sources': cited_sources(full_answer, sources), 'history': updated_history})}\n\n"
 
         metrics.log_question_metrics(
             endpoint="/stream", model=MODEL, k=N_RESULTS,
